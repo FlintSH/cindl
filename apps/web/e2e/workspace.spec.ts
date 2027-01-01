@@ -27,7 +27,7 @@ test('the conversation list shows status where it matters and the time otherwise
   const offsite = list.getByRole('button', { name: /^Studio offsite planning/ })
   await expect(offsite).toContainText(/Jun \d|\dd|\dh|\dm|now/)
   await expect(offsite).toHaveAccessibleName(
-    /^Studio offsite planning (June \d+|\d+ (day|hour|minute)s? ago|just now)$/,
+    /^Studio offsite planning (June \d+(?:, \d{4})?|\d+ (day|hour|minute)s? ago|just now)$/,
   )
 })
 

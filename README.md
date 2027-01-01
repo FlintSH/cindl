@@ -119,7 +119,7 @@ Report security problems as [`SECURITY.md`](SECURITY.md) describes.
 ## License
 
 Cindl is licensed under the [MIT License](LICENSE).
-Copyright (c) 2026 Zachary Lowery
+Copyright (c) 2026-2027 Zachary Lowery
 
 It bundles the Instrument Sans and JetBrains Mono fonts (SIL OFL 1.1) and an
 excerpt of the Hermes contract (MIT, Nous Research); see

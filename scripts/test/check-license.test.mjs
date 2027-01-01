@@ -64,7 +64,10 @@ describe('check-license', () => {
   })
 
   it('rejects another copyright holder', (t) => {
-    const other = LICENSE.replace(/^(Copyright \(c\) \d{4}) .+$/m, '$1 Avery Example')
+    const other = LICENSE.replace(
+      /^(Copyright \(c\) \d{4}(?:-\d{4})?) .+$/m,
+      '$1 Avery Example',
+    )
     assertFails(check(t, { LICENSE: other }), /copyright line is not the pinned one/)
   })
 

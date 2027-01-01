@@ -14,7 +14,7 @@ const sha256 = (data) => createHash('sha256').update(data).digest('hex')
  * Verify with: sed -n 3p LICENSE | tr -d '\n' | sha256sum
  */
 export const COPYRIGHT_LINE_SHA256 =
-  '791610d88c7f3654fb5f001cc38d4b63fb46efe0ce614b7a5c4507108b6cfdbe'
+  'cb9a6512dac5fb076118dc9414e5e0803f1d47a46906e333a9eba4dc092b4425'
 
 export const MIT_TEXT = `MIT License
 
@@ -92,7 +92,7 @@ export function checkLicensing(root) {
     const readme = read('README.md')
     const start = readme.search(/^## Licen[cs]e\s*$/m)
     const section = start < 0 ? '' : readme.slice(start).split(/\n## /)[0]
-    const stated = /Copyright \(c\) \d{4} [^.\n]+/.exec(section)?.[0]
+    const stated = /Copyright \(c\) \d{4}(?:-\d{4})? [^.\n]+/.exec(section)?.[0]
     if (!/\bMIT\b/.test(section) || !stated || sha256(stated) !== COPYRIGHT_LINE_SHA256)
       errors.push(
         'README.md: the licence section must say MIT and state the pinned copyright line',
